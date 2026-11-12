@@ -63,7 +63,7 @@ nix-collect-garbage
 
 ### Useful aliases
 
-I have set up some aliases in home.nix so instead of running the above commands you can just run nix-u to build and switch to the configuration or nix-a to update the flake, build, and switch to the configuration.
+I have set up some aliases in home.nix so instead of running the above commands you can just run nix-a to build and switch to the configuration or nix-u to update the flake, build, and switch to the configuration.
 
 ## Setting Up on a New Machine
 
