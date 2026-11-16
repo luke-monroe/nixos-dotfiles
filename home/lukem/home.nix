@@ -123,9 +123,50 @@ in
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
+      # Markdown
       "text/markdown" = [ "obsidian-markdown-open.desktop" ];
       "text/x-markdown" = [ "obsidian-markdown-open.desktop" ];
       "application/x-md" = [ "obsidian-markdown-open.desktop" ];
+
+      # Web Browser
+      "text/html" = [ "zen.desktop" ];
+      "x-scheme-handler/http" = [ "zen.desktop" ];
+      "x-scheme-handler/https" = [ "zen.desktop" ];
+      "x-scheme-handler/about" = [ "zen.desktop" ];
+      "x-scheme-handler/unknown" = [ "zen.desktop" ];
+
+      # Office Documents
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/msword" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.ms-excel" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.ms-powerpoint" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.oasis.opendocument.text" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.oasis.opendocument.spreadsheet" = [ "onlyoffice-desktopeditors.desktop" ];
+      "application/vnd.oasis.opendocument.presentation" = [ "onlyoffice-desktopeditors.desktop" ];
+
+      # Code / Text Editing
+      "text/plain" = [ "org.kde.kate.desktop" ];
+      "application/json" = [ "code.desktop" ];
+      "application/xml" = [ "code.desktop" ];
+      "text/xml" = [ "code.desktop" ];
+      "text/x-c" = [ "code.desktop" ];
+      "text/x-c++" = [ "code.desktop" ];
+      "text/x-python" = [ "code.desktop" ];
+      "application/x-shellscript" = [ "code.desktop" ];
+      "text/x-shellscript" = [ "code.desktop" ];
+      "text/x-nix" = [ "code.desktop" ];
+
+      # Video
+      "video/mp4" = [ "vlc.desktop" ];
+      "video/mkv" = [ "vlc.desktop" ];
+      "video/x-matroska" = [ "vlc.desktop" ];
+      "video/webm" = [ "vlc.desktop" ];
+      "video/quicktime" = [ "vlc.desktop" ];
+      "video/x-msvideo" = [ "vlc.desktop" ];
+      "video/mpeg" = [ "vlc.desktop" ];
+      "video/ogg" = [ "vlc.desktop" ];
     };
   };
 
