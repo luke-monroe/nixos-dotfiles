@@ -6,6 +6,10 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   };
+  pkgs-stale = import inputs.nixpkgs-stale {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
 
   obsidianOpen = pkgs.writeShellApplication {
     name = "obsidian-open";
@@ -48,42 +52,42 @@ in
     chromium
 
     # dev tools
-    distrobox
-    pkgs-unstable.antigravity-cli
+    pkgs-stale.distrobox
+    # pkgs-unstable.antigravity-cli
     # pkgs-unstable.antigravity-ide
     pkgs-unstable.antigravity-hub
     
     # media
-    spotify
+    pkgs-stale.spotify
     #librepods
     discord
 
     # office tools
     #libreoffice
-    onlyoffice-desktopeditors
+    pkgs-stale.onlyoffice-desktopeditors
     pkgs-unstable.obsidian
     obsidianOpen
     
     # media tools
     davinci-resolve
-    video-downloader
-    yt-dlp
-    yt-dlg
-    vlc
-    handbrake
-    remmina
+    pkgs-stale.video-downloader
+    pkgs-stale.yt-dlp
+    pkgs-stale.yt-dlg
+    pkgs-stale.vlc
+    pkgs-stale.handbrake
+    pkgs-stale.remmina
 
     # utilities
     dropbox
     #incron -- automated davinci script
-    ffmpeg
-    calibre
+    pkgs-stale.ffmpeg
+    pkgs-stale.calibre
     usbutils
     grsync
 
     # other apps
-    safeeyes
-    moonlight-qt
+    pkgs-stale.safeeyes
+    pkgs-stale.moonlight-qt
 
     # kde apps
     kdePackages.kclock
