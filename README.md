@@ -63,7 +63,21 @@ nix-collect-garbage
 
 ### Useful aliases
 
-I have set up some aliases in home.nix so instead of running the above commands you can just run nix-a to build and switch to the configuration or nix-u to update the flake, build, and switch to the configuration.
+I have set up some aliases in home.nix so instead of running the above commands you can just run `nix-a` to build and switch to the configuration or `nix-u` to update the flake, build, and switch to the configuration.
+
+### Fix KDE Plasma Taskbar Icons
+
+Convert hardcoded `/nix/store/...` `.desktop` paths in pinned taskbar launchers to dynamic `applications:` references so they survive NixOS updates:
+
+```bash
+sed -i -E 's|file:///nix/store/[^/]+/share/applications/([^/,]+\.desktop)|applications:\1|g' ~/.config/plasma-org.kde.plasma.desktop-appletsrc && systemctl --user restart plasma-plasmashell.service
+```
+
+Clear Plasma's icon and desktop service caches to refresh icons:
+
+```bash
+rm -f ~/.cache/icon-cache.kcache && kbuildsycoca6 --noincremental && systemctl --user restart plasma-plasmashell.service
+```
 
 ## Setting Up on a New Machine
 
