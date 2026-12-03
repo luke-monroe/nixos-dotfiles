@@ -56,6 +56,7 @@ in
     # pkgs-unstable.antigravity-cli
     # pkgs-unstable.antigravity-ide
     pkgs-unstable.antigravity-hub
+    android-studio
     
     # media
     pkgs-stale.spotify
@@ -90,9 +91,13 @@ in
     pkgs-stale.moonlight-qt
 
     # kde apps
-    kdePackages.kclock
-    kdePackages.isoimagewriter
-    kdePackages.kcalc
+    pkgs-stale.kdePackages.kclock
+    pkgs-stale.kdePackages.isoimagewriter
+    pkgs-stale.kdePackages.kcalc
+    pkgs-stale.kdePackages.filelight
+    pkgs-stale.kdePackages.kamoso
+    pkgs-stale.kdePackages.akregator
+    
     # these apps are already included with plasma
     #kdePackages.dolphin
     #kdePackages.dolphin-plugins
