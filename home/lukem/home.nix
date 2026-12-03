@@ -144,6 +144,9 @@ in
       "x-scheme-handler/about" = [ "zen.desktop" ];
       "x-scheme-handler/unknown" = [ "zen.desktop" ];
 
+      # PDF
+      "application/pdf" = [ "zen.desktop" ];
+
       # Office Documents
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = [ "onlyoffice-desktopeditors.desktop" ];
       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = [ "onlyoffice-desktopeditors.desktop" ];
