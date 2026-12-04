@@ -56,7 +56,7 @@ in
     # pkgs-unstable.antigravity-cli
     # pkgs-unstable.antigravity-ide
     pkgs-unstable.antigravity-hub
-    android-studio
+    pkgs-stale.android-studio
     
     # media
     pkgs-stale.spotify
@@ -66,11 +66,11 @@ in
     # office tools
     #libreoffice
     pkgs-stale.onlyoffice-desktopeditors
-    pkgs-unstable.obsidian
+    obsidian
     obsidianOpen
     
     # media tools
-    davinci-resolve
+    pkgs-stale.davinci-resolve
     pkgs-stale.video-downloader
     pkgs-stale.yt-dlp
     pkgs-stale.yt-dlg
@@ -79,12 +79,12 @@ in
     pkgs-stale.remmina
 
     # utilities
-    dropbox
+    pkgs-stale.dropbox
     #incron -- automated davinci script
     pkgs-stale.ffmpeg
     pkgs-stale.calibre
-    usbutils
-    grsync
+    pkgs-stale.usbutils
+    pkgs-stale.grsync
 
     # other apps
     pkgs-stale.safeeyes
@@ -96,7 +96,6 @@ in
     pkgs-stale.kdePackages.kcalc
     pkgs-stale.kdePackages.filelight
     pkgs-stale.kdePackages.kamoso
-    pkgs-stale.kdePackages.akregator
     
     # these apps are already included with plasma
     #kdePackages.dolphin
