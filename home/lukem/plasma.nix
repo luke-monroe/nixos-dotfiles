@@ -63,7 +63,7 @@
           "krunner_sessionsEnabled" = false;
         };
         "Plugins/Favorites" = {
-          "plugins" = "krunner_shell,calculator,org.kde.datetime,krunner_powerdevil,krunner_services,krunner_systemsettings";
+          "plugins" = "calculator,org.kde.datetime,krunner_powerdevil,krunner_services,krunner_shell,krunner_systemsettings";
         };
       };
 
