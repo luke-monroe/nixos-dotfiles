@@ -57,8 +57,6 @@ in
     # pkgs-unstable.antigravity-ide
     pkgs-unstable.antigravity-hub
     pkgs-unstable.claude-code
-    pkgs-unstable.opencode
-    pkgs-stale.android-studio
     
     # media
     pkgs-stale.spotify
