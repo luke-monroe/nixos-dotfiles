@@ -56,6 +56,8 @@ in
     # pkgs-unstable.antigravity-cli
     # pkgs-unstable.antigravity-ide
     pkgs-unstable.antigravity-hub
+    pkgs-unstable.claude-code
+    pkgs-unstable.opencode
     pkgs-stale.android-studio
     
     # media
@@ -229,5 +231,10 @@ in
     enable = true;
     nix-direnv.enable = true;
     enableZshIntegration = true;
+  };
+
+  programs.gh = {
+    enable = true;
+    settings.git_protocol = "ssh";
   };
 }
