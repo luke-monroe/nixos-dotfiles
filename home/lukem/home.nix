@@ -82,6 +82,7 @@ in
     pkgs-stale.calibre
     pkgs-stale.usbutils
     pkgs-stale.grsync
+    pkgs-stale.dnsutils
 
     # other apps
     pkgs-stale.safeeyes
