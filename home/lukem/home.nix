@@ -93,7 +93,7 @@ in
     pkgs-stale.kdePackages.kcalc
     pkgs-stale.kdePackages.filelight
     pkgs-stale.kdePackages.kamoso
-    
+    pkgs-stale.kdePackages.kcolorchooser
     # these apps are already included with plasma
     #kdePackages.dolphin
     #kdePackages.dolphin-plugins
