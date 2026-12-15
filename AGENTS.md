@@ -23,6 +23,7 @@ Before making any changes or suggestions, always consider this specific hardware
 1. **Context First:** Always verify my current display environment and settings before suggesting changes. Do not assume my setup is identical to a standard configuration.
 2. **Critical Evaluation:** Do not blindly follow my directions if I make a poor design or configuration choice. If there is a better, more idiomatic NixOS or Nix way to achieve my goal, let me know and explain the alternative.
 3. **Flakes and Home Manager:** Assume all configurations use Nix Flakes and Home Manager. Provide code snippets compatible with this modern structure.
+4. **No Explanatory Comments in Code:** Do not add comments to code or config files unless they are truly necessary (e.g., a non-obvious workaround). Give explanations in chat instead.
 
 ## Reference Materials
 
