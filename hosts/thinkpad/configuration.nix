@@ -59,6 +59,18 @@
   # "igpu" specialisation puts the NVIDIA dGPU to sleep for maximum battery life.
   specialisation = {
     igpu.configuration = {
+      services.xserver.videoDrivers = lib.mkForce [ "modesetting" ];
+      hardware.nvidia.prime.offload.enable = lib.mkForce false;
+      hardware.nvidia.prime.offload.enableOffloadCmd = lib.mkForce false;
+      boot.blacklistedKernelModules = [ "nvidia" "nvidia_drm" "nvidia_modeset" "nvidia_uvm" ];
+
+      services.udev.extraRules = ''
+        # Remove NVIDIA USB xHCI, UCSI, HD Audio and VGA functions
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+        ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x03[0-9]*", ATTR{power/control}="auto", ATTR{remove}="1"
+      '';
 
       environment.sessionVariables = {
         KWIN_DRM_DEVICES = lib.mkForce "/dev/dri/igpu";
