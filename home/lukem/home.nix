@@ -6,10 +6,7 @@ let
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfree = true;
   };
-  pkgs-stale = import inputs.nixpkgs-stale {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
+  pkgs-stale = pkgs.stale; # overlay defined in hosts/thinkpad/configuration.nix
 
   obsidianOpen = pkgs.writeShellApplication {
     name = "obsidian-open";

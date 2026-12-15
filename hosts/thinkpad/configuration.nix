@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -111,6 +111,18 @@
 
   # ── Nix settings ──────────────────────────────────────────────────────
   nixpkgs.config.allowUnfree = true;
+
+  # `pkgs.stale`: pinned nixpkgs for leaf apps that shouldn't churn on every
+  # `nix flake update`. Shared with home-manager via useGlobalPkgs.
+  nixpkgs.overlays = [
+    (final: prev: {
+      stale = import inputs.nixpkgs-stale {
+        inherit (final.stdenv.hostPlatform) system;
+        inherit (final) config;
+      };
+    })
+  ];
+
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
   };
@@ -135,6 +147,7 @@
     };
 
   # ── Audio ─────────────────────────────────────────────────────────────
+  security.rtkit.enable = true; # realtime scheduling for PipeWire
   services.pipewire = {
     enable = true;
     pulse.enable = true;
@@ -192,18 +205,21 @@
     kdePackages.qrca
   ];
   environment.systemPackages = with pkgs; [
-    nano
-    vim
+    # Network-facing tools and the root-helper partition manager track the
+    # current channel for security fixes.
     git
     wget
     curl
+    kdePackages.partitionmanager
+  ] ++ (with pkgs.stale; [
+    nano
+    vim
     pciutils
     usbutils
     lshw
     inxi
     exfatprogs
-    kdePackages.partitionmanager
-  ];
+  ]);
 
 
   programs.kdeconnect.enable = true;
