@@ -76,6 +76,7 @@ in
     pkgs-stale.remmina
 
     # utilities
+    pkgs-unstable.kde-material-you-colors
     pkgs-stale.dropbox
     #incron -- automated davinci script
     pkgs-stale.ffmpeg

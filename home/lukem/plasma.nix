@@ -1,14 +1,20 @@
 { config, lib, pkgs, ... }:
 
 {
+  xdg.configFile."autostart/kde-material-you-colors.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=KDE Material You Colors
+    Exec=kde-material-you-colors --light
+    OnlyShowIn=KDE;
+  '';
+
   programs.plasma = {
     enable = true;
 
     # ── Workspace & Theme ───────────────────────────────────────────────
     workspace = {
-      # Light mode with dark taskbar
       theme = "breeze-dark";
-      colorScheme = "BreezeLight";
     };
 
     # ── Input Devices ───────────────────────────────────────────────────
