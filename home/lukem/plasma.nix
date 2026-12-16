@@ -1,11 +1,40 @@
 { config, lib, pkgs, ... }:
 
+let
+  applyPalette = pkgs.writeShellScript "apply-plasma-palette" ''
+    for scheme in "$HOME"/.local/share/konsole/MaterialYou{,Alt}.colorscheme; do
+      [ -f "$scheme" ] || continue
+      ${pkgs.gnused}/bin/sed -i -E '
+        /^\[Background\]$/{n;s/^Color=.*/Color=40,44,52/;}
+        /^\[BackgroundIntense\]$/{n;s/^Color=.*/Color=50,55,64/;}
+      ' "$scheme"
+    done
+
+    accent=$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file "$HOME/.local/share/color-schemes/MaterialYouDark.colors" --group Colors:Selection --key BackgroundNormal)
+    [[ $accent =~ ^#[[:xdigit:]]{6}$ ]] || exit 0
+    rgb="$((16#''${accent:1:2})),$((16#''${accent:3:2})),$((16#''${accent:5:2}))"
+
+    ${pkgs.qt6.qttools}/bin/qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
+      for (const panel of panels()) {
+        if (panel.location !== 'bottom') continue;
+        panel.height = 36;
+        for (const widget of panel.widgets()) {
+          if (!widget.type.startsWith('org.kde.plasma.systemmonitor')) continue;
+          widget.currentConfigGroup = ['SensorColors'];
+          for (const key of widget.configKeys) {
+            if (widget.readConfig(key) !== '$rgb') widget.writeConfig(key, '$rgb');
+          }
+        }
+      }
+    "
+  '';
+in
 {
   xdg.configFile."autostart/kde-material-you-colors.desktop".text = ''
     [Desktop Entry]
     Type=Application
     Name=KDE Material You Colors
-    Exec=kde-material-you-colors --light
+    Exec=kde-material-you-colors --light --pywaldark --scheme-variant 6 --konsole-opacity-dark 94 --konsole-blur --on-change-hook ${applyPalette}
     OnlyShowIn=KDE;
   '';
 
@@ -15,6 +44,7 @@
     # ── Workspace & Theme ───────────────────────────────────────────────
     workspace = {
       theme = "breeze-dark";
+      iconTheme = "breeze";
     };
 
     # ── Input Devices ───────────────────────────────────────────────────
@@ -58,6 +88,9 @@
 
     # ── Custom Config Files (rc / ini) ──────────────────────────────────
     configFile = {
+      breezerc.Style.MenuOpacity = 94;
+      kdeglobals.KDE.AnimationDurationFactor = 0.75;
+
       # KRunner Settings
       "krunnerrc" = {
         
@@ -104,22 +137,15 @@
         "theme" = "Breeze";
       };
 
-      # KWin Effects (Wobbly windows, Blur, Night Color)
+      # KWin Effects (Blur, Night Color)
       "kwinrc"."NightColor"."Active" = true;
       "kwinrc"."Plugins" = {
         "blurEnabled" = true;
-        "wobblywindowsEnabled" = true;
+        "wobblywindowsEnabled" = false;
         "minimizeallEnabled" = true;
         "mousetilerEnabled" = true;
       };
       "kwinrc"."Effect-blur"."BlurStrength" = 10;
-      "kwinrc"."Effect-wobblywindows" = {
-        "AdvancedMode" = true;
-        "Drag" = 69;
-        "MoveFactor" = 22;
-        "ResizeWobble" = false;
-        "Stiffness" = 13;
-      };
 
       # MouseTiler KWin script
       "kwinrc"."Script-mousetiler" = {
