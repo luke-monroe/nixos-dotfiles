@@ -58,6 +58,11 @@ in
   programs.plasma = {
     enable = true;
 
+    session = {
+      general.askForConfirmationOnLogout = false;
+      sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
+    };
+
     # ── Workspace & Theme ───────────────────────────────────────────────
     workspace = {
       theme = "quiet-dark";
