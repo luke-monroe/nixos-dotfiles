@@ -1,21 +1,8 @@
 { config, lib, pkgs, ... }:
 
 let
-  panelTheme = pkgs.runCommand "quiet-dark" { nativeBuildInputs = [ pkgs.perl ]; } ''
-    themes=${pkgs.kdePackages.libplasma}/share/plasma/desktoptheme
-    mkdir -p "$out/widgets"
-    cp "$themes"/breeze-dark/{colors,plasmarc} "$out/"
-    echo '${builtins.toJSON {
-      KPlugin = { Id = "quiet-dark"; Name = "Quiet Dark"; Version = "1.0"; };
-      "X-Plasma-API" = "5.0";
-    }}' > "$out/metadata.json"
-
-    gzip -dc "$themes/default/widgets/tasks.svgz" |
-      sed -E '/<g id="(normal|minimized|focus)-(center|left|right|bottom|bottomleft|bottomright|topleft|topright)"/s/opacity="[^"]+"/opacity="0"/' > "$out/widgets/tasks.svg"
-    gzip -dc "$themes/default/widgets/pager.svgz" |
-      perl -0777 -pe 's/(<rect\b(?=[^>]*id="(?:normal-|active-(?!bottom")))[^>]*?\bopacity:)[0-9.]+/$1 0/g' > "$out/widgets/pager.svg"
-  '';
-
+  theme = "material-you-dark";
+  darkScheme = "${config.xdg.dataHome}/color-schemes/MaterialYouDark.colors";
   applyPalette = pkgs.writeShellScript "apply-plasma-palette" ''
     for scheme in "$HOME"/.local/share/konsole/MaterialYou{,Alt}.colorscheme; do
       [ -f "$scheme" ] || continue
@@ -25,8 +12,13 @@ let
       ' "$scheme"
     done
 
-    accent=$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file "$HOME/.local/share/color-schemes/MaterialYouDark.colors" --group Colors:Selection --key BackgroundNormal)
+    accent=$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file ${lib.escapeShellArg darkScheme} --group Colors:Selection --key BackgroundNormal)
     [[ $accent =~ ^#[[:xdigit:]]{6}$ ]] || exit 0
+    applyTheme=${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-desktoptheme
+    "$applyTheme" breeze-dark
+    ${pkgs.coreutils}/bin/sleep 0.25
+    "$applyTheme" ${theme}
+
     rgb="$((16#''${accent:1:2})),$((16#''${accent:3:2})),$((16#''${accent:5:2}))"
 
     ${pkgs.qt6.qttools}/bin/qdbus org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "
@@ -45,7 +37,15 @@ let
   '';
 in
 {
-  xdg.dataFile."plasma/desktoptheme/quiet-dark".source = panelTheme;
+  xdg.dataFile = {
+    "plasma/desktoptheme/${theme}/metadata.json".text = builtins.toJSON {
+      KPlugin = { Id = theme; Name = "Material You Dark"; Version = "1.0"; };
+      "X-Plasma-API" = "5.0";
+    };
+    "plasma/desktoptheme/${theme}/plasmarc".source =
+      "${pkgs.kdePackages.libplasma}/share/plasma/desktoptheme/breeze-dark/plasmarc";
+    "plasma/desktoptheme/${theme}/colors".source = config.lib.file.mkOutOfStoreSymlink darkScheme;
+  };
 
   xdg.configFile."autostart/kde-material-you-colors.desktop".text = ''
     [Desktop Entry]
@@ -65,7 +65,7 @@ in
 
     # ── Workspace & Theme ───────────────────────────────────────────────
     workspace = {
-      theme = "quiet-dark";
+      inherit theme;
       iconTheme = "breeze";
     };
 

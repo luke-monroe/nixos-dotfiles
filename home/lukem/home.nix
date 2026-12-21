@@ -39,7 +39,14 @@ in
       arcticicestudio.nord-visual-studio-code
       mkhl.direnv
     ];
-    profiles.default.userSettings = {};
+    # profiles.default.userSettings = {
+    #   "workbench.externalBrowser" = "zen";
+    #   "keyboard.dispatch" = "keyCode";
+    #   "workbench.colorTheme" = "Nord";
+    #   "terminal.integrated.commandsToSkipShell" = [
+    #     "-workbench.action.terminal.focusFind"
+    #   ];
+    # };
   };
 
   home.packages = with pkgs; [
